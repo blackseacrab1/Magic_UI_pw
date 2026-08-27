@@ -3,6 +3,8 @@ from playwright.sync_api import BrowserContext
 
 from pages.main_page import MainPage
 from pages.customer_login import CustomerLogin
+from pages.product_page import ProductPage
+from pages.cart_page import CartPage
 
 
 @pytest.fixture()
@@ -13,6 +15,16 @@ def main_page(page):
 @pytest.fixture()
 def customer_login(page):
     return CustomerLogin(page)
+
+
+@pytest.fixture()
+def product_page(page):
+    return ProductPage(page)
+
+
+@pytest.fixture()
+def cart_page(page):
+    return CartPage(page)
 
 
 @pytest.fixture()

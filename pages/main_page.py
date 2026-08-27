@@ -4,10 +4,22 @@ from pages.base_page import BasePage
 
 
 class MainPage(BasePage):
-    page_url = "/"
+    page_url = "/shop"
 
-    @allure.step("Check logo text")
-    def check_logo_is(self, text):
-        logo_title = self.page.locator("#top_menu .dropdown-toggle span")
-        expect(logo_title).to_be_visible(timeout=10000)
-        expect(logo_title).to_have_text(text)
+    @allure.step("Open Desks category")
+    def open_desks_category(self):
+        self.page.get_by_role("menuitem", name="Categories").hover()
+        self.page.get_by_role("menuitem", name="Desks").click()
+
+    @allure.step("Check that Desks category is opened")
+    def check_desks_category_opened(self):
+        expect(self.page).to_have_url(
+            "http://testshop.qa-practice.com/shop/category/desks-1"
+        )
+        expect(
+            self.page.get_by_role("link", name="Customizable Desk").first
+        ).to_be_visible()
+
+    @allure.step("Open product by name")
+    def open_product(self, name: str):
+        self.page.get_by_role("link", name=name).first.click()

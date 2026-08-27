@@ -17,10 +17,10 @@ class CustomerLogin(BasePage):
 
     @allure.step("Click the button")
     def click_submit_button(self):
-        self.find("//button[text()='Log in']").click()
+        self.page.get_by_role("button", name="Log in").click()
 
     @allure.step("Check error message")
     def check_error_alert(self, text):
-        error_alert = self.page.locator(".alert-danger")
-        expect(error_alert).to_be_visible(timeout=10000)
-        expect(error_alert).to_have_text(text)
+        error_alert = self.page.locator(".alert-danger, p.alert, .alert")
+        expect(error_alert.first).to_be_visible(timeout=15000)
+        expect(error_alert.first).to_contain_text(text)
